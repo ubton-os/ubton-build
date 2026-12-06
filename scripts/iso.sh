@@ -32,8 +32,9 @@ EOF
     > "$iso_tree/.disk/release_notes_url"
 
   install -d "$iso_tree/boot/grub/themes/ubton"
-  local theme_src="$COMPONENTS_DIR/ubton-desktop/assets/grub"
-  [[ -d "$theme_src" ]] || die "GRUB theme assets not found: $theme_src"
+  local theme_src="$COMPONENTS_DIR/ubton-desktop/files/boot/grub/themes/ubton"
+  [[ -d "$theme_src" ]] || theme_src="$COMPONENTS_DIR/ubton-desktop/assets/grub"
+  [[ -d "$theme_src" ]] || die "GRUB theme assets not found"
   cp -a "$theme_src/." "$iso_tree/boot/grub/themes/ubton/"
 
   sed -e "s|@UBTON_VERSION@|$UBTON_VERSION|g" \
@@ -65,11 +66,15 @@ EOF
 
   log "building hybrid BIOS/UEFI ISO"
   rm -f "$iso_path"
+  # grub-mkrescue takes a comma-separated module list. It has no -volid
+  # option; the product name and version become the ISO metadata, and casper
+  # finds the medium by its /casper/filesystem.squashfs, not by label.
   grub-mkrescue \
     -o "$iso_path" \
     --compress=xz \
-    --modules="all_video gfxterm png jpeg font part_gpt part_msdos fat iso9660 search search_label normal linux initrd chain configfile" \
-    -volid "$UBTON_VOLUME_ID" \
+    --modules="all_video,gfxterm,png,jpeg,font,part_gpt,part_msdos,fat,iso9660,search,search_label,normal,linux,initrd,chain,configfile" \
+    --product-name "Ubton OS" \
+    --product-version "$UBTON_VERSION" \
     "$iso_tree"
 
   local base=${UBTON_ISO_NAME%.iso}

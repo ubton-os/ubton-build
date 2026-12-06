@@ -25,4 +25,5 @@ Support
   https://github.com/ubton-os/ubton/issues
 
 License
-  GPL-3.0-or-later. Third-party packages keep their own licenses.
+  Ubton code is MIT; artwork is CC BY-SA 4.0. Third-party packages keep
+  their own licenses.
