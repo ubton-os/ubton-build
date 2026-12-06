@@ -1,0 +1,15 @@
+# Components used by a standalone build.
+# The meta repository pins these refs as git submodules for release builds.
+components:
+  ubton-desktop:
+    url: https://github.com/ubton-os/ubton-desktop.git
+    ref: main
+  ubton-firefox:
+    url: https://github.com/ubton-os/ubton-firefox.git
+    ref: main
+  ubton-installer:
+    url: https://github.com/ubton-os/ubton-installer.git
+    ref: main
+  ubton-packages:
+    url: https://github.com/ubton-os/ubton-packages.git
+    ref: main

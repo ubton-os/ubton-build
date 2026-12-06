@@ -1,0 +1,25 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: |
+          shellcheck -x build.sh scripts/*.sh config/hooks/*.sh
+
+  config:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate configuration
+        run: |
+          bash -n build.sh scripts/*.sh config/hooks/*.sh
+          test -s config/build.conf
+          test -s components.yaml

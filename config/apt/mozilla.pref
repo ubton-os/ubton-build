@@ -1,0 +1,8 @@
+# Prefer Mozilla's official Firefox .deb over Ubuntu's snap transitional package.
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: 1001
+
+Package: firefox*
+Pin: origin packages.mozilla.org
+Pin-Priority: 1001

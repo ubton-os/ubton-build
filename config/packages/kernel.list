@@ -1,0 +1,8 @@
+# Kernel, firmware and microcode.
+# GA kernel (6.8) is deliberate: it keeps older hardware working.
+
+linux-image-generic
+linux-firmware
+intel-microcode
+amd64-microcode
+initramfs-tools

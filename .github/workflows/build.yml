@@ -1,0 +1,47 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h
+      - name: Build ISO
+        run: |
+          ./build.sh
+      - name: Verify
+        run: |
+          ./build.sh verify
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubton-iso
+          path: |
+            out/*.iso
+            out/*.sha256
+            out/*.manifest
+            out/*.build-info
+          if-no-files-found: error
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.iso
+            out/*.sha256
+            out/*.zsync
+            out/*.manifest
+            out/*.build-info

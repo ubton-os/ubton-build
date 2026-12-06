@@ -1,0 +1,7 @@
+.work/
+.components/
+out/
+*.iso
+*.sha256
+*.zsync
+Dockerfile.local

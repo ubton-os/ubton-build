@@ -1,0 +1,57 @@
+# Ubton base system — the smallest set we can support and still be useful.
+
+ubuntu-minimal
+
+# Package management and keys
+apt
+apt-utils
+ca-certificates
+gnupg
+ubuntu-keyring
+
+# Networking and diagnostics
+curl
+wget
+iproute2
+iputils-ping
+dnsutils
+netbase
+openssh-client
+htop
+lsof
+pciutils
+usbutils
+lshw
+dmidecode
+smartmontools
+
+# Storage and filesystems
+parted
+gdisk
+dosfstools
+e2fsprogs
+ntfs-3g
+exfatprogs
+fuse3
+rsync
+
+# Archives and small tools
+zip
+unzip
+xz-utils
+zstd
+p7zip-full
+file
+nano
+less
+bash-completion
+man-db
+manpages
+psmisc
+procps
+sudo
+policykit-1
+dbus
+dbus-x11
+systemd-timesyncd
+unattended-upgrades

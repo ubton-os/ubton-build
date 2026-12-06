@@ -1,0 +1,89 @@
+# Ubton Feather desktop.
+# The ubton-desktop package depends on the same set; this list makes the
+# build explicit and keeps the ISO buildable even if a dependency is missed.
+
+# X11
+xserver-xorg
+xserver-xorg-core
+xserver-xorg-video-intel
+xserver-xorg-video-amdgpu
+xserver-xorg-video-ati
+xserver-xorg-video-nouveau
+xserver-xorg-video-vesa
+xserver-xorg-video-fbdev
+xserver-xorg-video-qxl
+xserver-xorg-video-vmware
+xserver-xorg-input-libinput
+xserver-xorg-legacy
+x11-common
+x11-utils
+x11-xserver-utils
+x11-xkb-utils
+xinput
+
+# Desktop environment
+icewm
+tint2
+rofi
+pcmanfm
+gvfs
+udisks2
+lxterminal
+mousepad
+gpicview
+xarchiver
+galculator
+scrot
+playerctl
+xwallpaper
+yad
+lightdm
+lightdm-gtk-greeter
+light-locker
+lxpolkit
+lxrandr
+upower
+acpi
+
+# Networking
+network-manager
+network-manager-gnome
+network-manager-openvpn
+modemmanager
+wpasupplicant
+wireless-regdb
+iw
+rfkill
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+alsa-utils
+volumeicon-alsa
+
+# Bluetooth
+bluez
+blueman
+
+# Fonts, icons and themes
+fonts-dejavu-core
+fonts-liberation2
+fonts-inter
+fonts-noto-color-emoji
+papirus-icon-theme
+arc-theme
+gnome-themes-extra
+hicolor-icon-theme
+shared-mime-info
+desktop-file-utils
+xdg-utils
+xdg-user-dirs
+
+# Desktop applications
+synaptic
+ubuntu-drivers-common
+mupdf
+mpv

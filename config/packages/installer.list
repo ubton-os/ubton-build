@@ -1,0 +1,6 @@
+# Calamares installer. Live-session only; removed from the installed system.
+# We ship our own settings.conf and module configs in ubton-installer, so the
+# Ubuntu settings package is intentionally not installed: it would conflict
+# on /etc/calamares/modules/*.conf.
+
+calamares
