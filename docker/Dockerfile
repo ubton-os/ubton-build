@@ -6,7 +6,12 @@ ENV DEBIAN_FRONTEND=noninteractive
 ENV LC_ALL=C
 ENV LANG=C
 
-RUN apt-get update \
+# Build hosts without working IPv6 otherwise hang on archive.ubuntu.com.
+# Force IPv4 for apt and for the wget that debootstrap calls.
+RUN printf 'Acquire::ForceIPv4 "true";\nAcquire::Retries "4";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' \
+      > /etc/apt/apt.conf.d/99force-ipv4 \
+ && printf 'prefer-family = IPv4\ntimeout = 30\ntries = 5\n' > /root/.wgetrc \
+ && apt-get update \
  && apt-get install -y --no-install-recommends \
       ca-certificates \
       curl \
