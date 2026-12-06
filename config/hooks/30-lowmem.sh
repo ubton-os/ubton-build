@@ -71,9 +71,10 @@ APT::Periodic::AutocleanInterval "7";
 EOF
 cat > /etc/apt/apt.conf.d/51ubton-unattended <<'EOF'
 Unattended-Upgrade::Allowed-Origins {
-        "${distro_id}:${distro_codename}-security";
-        "${distro_id}ESMApps:${distro_codename}-apps-security";
-        "${distro_id}ESM:${distro_codename}-infra-security";
+        "Ubuntu:noble-security";
+        "Ubuntu:noble-updates";
+        "UbuntuESMApps:noble-apps-security";
+        "UbuntuESM:noble-infra-security";
 };
 Unattended-Upgrade::Remove-Unused-Dependencies "true";
 Unattended-Upgrade::Automatic-Reboot "false";
