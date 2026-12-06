@@ -63,3 +63,4 @@ chmod 0644 /etc/motd
 
 systemctl set-default graphical.target
 systemctl enable systemd-timesyncd.service 2>/dev/null || true
+systemctl enable systemd-resolved.service 2>/dev/null || true

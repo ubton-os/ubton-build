@@ -51,7 +51,9 @@ psmisc
 procps
 sudo
 policykit-1
+pkexec
 dbus
 dbus-x11
 systemd-timesyncd
+systemd-resolved
 unattended-upgrades
