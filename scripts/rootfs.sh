@@ -19,12 +19,24 @@ rootfs_bootstrap() {
     tar --numeric-owner -xzf "$tarball" -C "$rootfs"
   else
     local components_csv=${UBUNTU_COMPONENTS// /,}
-    debootstrap \
-      --arch="$UBTON_ARCH" \
-      --variant=minbase \
-      --components="$components_csv" \
-      --include=ca-certificates,gnupg,curl \
-      "$UBUNTU_SUITE" "$rootfs" "$UBUNTU_MIRROR"
+    local attempt
+    for attempt in 1 2 3; do
+      # debootstrap does not retry the Release file, and the archive drops
+      # connections under load. Start each attempt from a clean directory.
+      rm -rf "$rootfs"
+      install -d "$rootfs"
+      if debootstrap \
+          --arch="$UBTON_ARCH" \
+          --variant=minbase \
+          --components="$components_csv" \
+          --include=ca-certificates,gnupg,curl \
+          "$UBUNTU_SUITE" "$rootfs" "$UBUNTU_MIRROR"; then
+        break
+      fi
+      warn "debootstrap attempt $attempt failed"
+      [[ "$attempt" -eq 3 ]] && die "debootstrap failed after 3 attempts"
+      sleep 10
+    done
   fi
 
   # The container's resolver is replaced by systemd-resolved on the target.
