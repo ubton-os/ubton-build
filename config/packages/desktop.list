@@ -36,6 +36,8 @@ galculator
 scrot
 playerctl
 xwallpaper
+x11-utils
+libnotify-bin
 yad
 lightdm
 lightdm-gtk-greeter

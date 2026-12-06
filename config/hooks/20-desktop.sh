@@ -38,6 +38,14 @@ network:
 EOF
 chmod 0600 /etc/netplan/01-ubton-networkmanager.yaml
 
+# Live session: let the live user start Calamares without a password. The
+# installed system removes this file in /usr/lib/ubton/postinstall.
+install -d /etc/sudoers.d
+cat > /etc/sudoers.d/90-ubton-live <<'EOF'
+ubton ALL=(root) NOPASSWD: /usr/bin/calamares, /usr/bin/ubton-installer
+EOF
+chmod 0440 /etc/sudoers.d/90-ubton-live
+
 # Casper writes the live autologin into /etc/lightdm/lightdm.conf at boot.
 # The installed system never receives that file because unpackfs copies the
 # squashfs, not the live overlay.
